@@ -5,6 +5,7 @@ import { Salad, Dumbbell, RefreshCw, ChevronDown, ChevronUp, CalendarDays, Loade
 import { toast } from 'sonner'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { MedicalDisclaimer } from '@/components/medical-disclaimer'
 import { cn } from '@/lib/utils'
 import { summarizeTip, summaryLine } from '@/lib/assessment-utils'
 import type { PatientRecord, PersonalizedPlan } from '@/lib/api'
@@ -164,6 +165,7 @@ export function PersonalizedPlanWidget({ record, onUpdated }: PersonalizedPlanWi
             </div>
           </div>
         )}
+        <MedicalDisclaimer />
       </CardContent>
     </Card>
   )

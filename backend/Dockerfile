@@ -19,7 +19,7 @@ RUN apt-get update && apt-get install -y \
 
 # Install Python dependencies
 COPY pyproject.toml ./
-RUN pip install --no-cache-dir uv && \
+RUN pip install --no-cache-dir --upgrade pip uv && \
     uv pip install --system --no-cache -r pyproject.toml
 
 # Copy application

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, KeyboardEvent } from 'react'
 import { MessageCircle, X, Send, Bot, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { MedicalDisclaimer } from '@/components/medical-disclaimer'
 import { useChat } from '../hooks/use-chat'
 
 const WELCOME = "Hi! I'm your diabetes health assistant. Ask me anything about diabetes, your risk factors, diet, or lifestyle — I'm here to help."
@@ -90,6 +91,8 @@ export function ChatWidget() {
             )}
             <div ref={bottomRef} />
           </div>
+
+          <MedicalDisclaimer compact className="mx-3 mb-2 shrink-0" />
 
           {/* Input */}
           <div className="shrink-0 border-t bg-card p-3 flex gap-2 items-end">

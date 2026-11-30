@@ -3,13 +3,17 @@ import secrets
 import uuid
 from datetime import datetime, timedelta, timezone
 
-from jose import JWTError, jwt
+import jwt
 from passlib.context import CryptContext
 from passlib.exc import UnknownHashError
 
 from app.core.config import settings
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+# Base class of every token validation error (bad signature, expired, malformed).
+# Replaces python-jose's JWTError (CVE-2026-85394, no fixed release).
+JWTError = jwt.PyJWTError
 
 
 # Stored for accounts that must never authenticate (e.g. ingested datasets).

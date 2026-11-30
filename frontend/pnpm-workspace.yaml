@@ -1,3 +1,10 @@
 allowBuilds:
-  sharp: set this to true or false
-  unrs-resolver: set this to true or false
+  sharp: true
+  unrs-resolver: true
+
+# Security pins for vulnerable transitive dependencies (pnpm audit --prod, 2026-11-25).
+overrides:
+  lodash: ^4.18.1
+  browserslist: ^4.28.7
+  baseline-browser-mapping: ^2.11.0
+  '@babel/core': ^7.29.6

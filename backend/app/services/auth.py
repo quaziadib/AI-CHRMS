@@ -15,7 +15,22 @@ from app.models.doctor_profile import DoctorProfile
 from app.models.user import User, RefreshToken
 from app.schemas.user import UserCreate, TokenResponse, UserResponse
 from app.services.audit import log_audit
-from jose import JWTError
+from app.core.security import JWTError
+
+
+def revoke_refresh_tokens(db: Session, user_id: str, refresh_token_str: str | None = None) -> int:
+    """Delete stored refresh tokens so they can no longer be exchanged.
+
+    With ``refresh_token_str`` only that token (if it belongs to ``user_id``) is
+    revoked; otherwise all of the user's refresh tokens are revoked. Returns the
+    number of tokens removed.
+    """
+    query = db.query(RefreshToken).filter(RefreshToken.user_id == user_id)
+    if refresh_token_str:
+        query = query.filter(RefreshToken.token_hash == hash_token(refresh_token_str))
+    revoked = query.delete(synchronize_session=False)
+    db.commit()
+    return revoked
 
 
 def _make_token_response(user: User, db: Session) -> TokenResponse:

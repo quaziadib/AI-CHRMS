@@ -2,10 +2,9 @@ from typing import Annotated
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
-from jose import JWTError
 from sqlalchemy.orm import Session
 
-from app.core.security import decode_token
+from app.core.security import JWTError, decode_token
 from app.db.session import get_db
 from app.models.user import User
 

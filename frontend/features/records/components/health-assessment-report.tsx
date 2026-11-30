@@ -16,6 +16,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
+import { MedicalDisclaimer } from '@/components/medical-disclaimer'
 import { cn } from '@/lib/utils'
 import type { PatientRecord } from '@/lib/api'
 import {
@@ -122,6 +123,8 @@ export function HealthAssessmentReport({
           ))}
         </div>
       </div>
+
+      <MedicalDisclaimer />
 
       {/* Action suggestions — compact summaries */}
       {recs && isStructuredRecs(recs) && (

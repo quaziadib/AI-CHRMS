@@ -126,7 +126,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const logout = async () => {
-    await authApi.logout()
+    const refreshToken =
+      typeof window !== 'undefined' ? localStorage.getItem(REFRESH_TOKEN_KEY) : null
+    await authApi.logout(refreshToken)
     setUser(null)
     clearTokens()
   }

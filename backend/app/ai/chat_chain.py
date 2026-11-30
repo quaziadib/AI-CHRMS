@@ -2,6 +2,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 
 from app.ai.llm_factory import get_llm
+from app.ai.safety import EMERGENCY_GUIDELINES
 
 _SYSTEM_PROMPT = """\
 You are a friendly diabetes health assistant for AI-CHRMS, a chronic disease management platform \
@@ -17,6 +18,8 @@ Guidelines:
 - Do NOT diagnose conditions, prescribe medications, or recommend specific dosages
 - Always recommend consulting their doctor for any medical decision
 - If asked about unrelated topics, politely redirect to health questions
+
+""" + EMERGENCY_GUIDELINES + """
 {patient_context}"""
 
 

@@ -12,6 +12,7 @@ from app.ai.embedding_service import (
 )
 from app.ai.llm_factory import get_llm
 from app.core.config import settings
+from app.ai.safety import EMERGENCY_GUIDELINES
 from app.models.conversation import ConversationMessage
 from app.models.embedding import RecordEmbedding
 from app.models.record import PatientRecord
@@ -32,6 +33,8 @@ Guidelines:
 - Do NOT diagnose conditions, prescribe medications, or recommend specific dosages
 - Always recommend consulting their doctor for any medical decision
 - If asked about unrelated topics, politely redirect to health questions
+
+""" + EMERGENCY_GUIDELINES + """
 
 Patient record context (from their health history):
 {patient_context}

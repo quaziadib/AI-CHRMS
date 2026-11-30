@@ -20,7 +20,9 @@ export const authApi = {
       refresh_token: refreshToken,
     }),
 
-  logout: () => api.post('/auth/logout'),
+  /** Revokes this session's refresh token on the server (all sessions if omitted). */
+  logout: (refreshToken?: string | null) =>
+    api.post('/auth/logout', refreshToken ? { refresh_token: refreshToken } : {}),
 
   me: () => api.get<User>('/auth/me'),
 }

@@ -49,7 +49,7 @@ WORKDIR /app
 # Backend deps + code
 COPY backend/pyproject.toml backend/uv.lock ./backend/
 WORKDIR /app/backend
-RUN pip install --no-cache-dir uv \
+RUN pip install --no-cache-dir --upgrade pip uv \
   && uv pip install --system --no-cache -r pyproject.toml
 COPY backend/app ./app
 

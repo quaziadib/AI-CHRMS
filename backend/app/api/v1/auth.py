@@ -1,7 +1,14 @@
 from fastapi import APIRouter, Request
 
 from app.api.deps import CurrentUser, DB
-from app.schemas.user import TokenResponse, UserCreate, UserLogin, RefreshTokenRequest, UserResponse
+from app.schemas.user import (
+    LogoutRequest,
+    RefreshTokenRequest,
+    TokenResponse,
+    UserCreate,
+    UserLogin,
+    UserResponse,
+)
 from app.services import auth as auth_service
 from app.services.audit import log_audit
 
@@ -40,9 +47,17 @@ def refresh(data: RefreshTokenRequest, db: DB):
 
 
 @router.post("/logout")
-def logout(current_user: CurrentUser, db: DB):
+def logout(current_user: CurrentUser, db: DB, data: LogoutRequest | None = None):
+    """Revoke refresh tokens server-side.
+
+    With a ``refresh_token`` in the body only that session is revoked; without
+    one, every refresh token of the user is revoked (sign out everywhere).
+    """
+    revoked = auth_service.revoke_refresh_tokens(
+        db, current_user.id, data.refresh_token if data else None
+    )
     log_audit(db, current_user.id, "logout", "user", current_user.id)
-    return {"message": "Logged out successfully"}
+    return {"message": "Logged out successfully", "revoked_sessions": revoked}
 
 
 @router.get("/me", response_model=UserResponse)

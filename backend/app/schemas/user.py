@@ -164,6 +164,11 @@ class RefreshTokenRequest(BaseModel):
     refresh_token: str
 
 
+class LogoutRequest(BaseModel):
+    """Optional logout body: the refresh token of the session being closed."""
+    refresh_token: Optional[str] = None
+
+
 def roles_for_approved_signup(requested: str) -> list[str]:
     if requested == "admin":
         return ["admin", "user"]
