@@ -35,7 +35,7 @@ docker compose --profile production up       # adds nginx(:80/:443)
 Create `backend/.env` with at minimum:
 ```
 JWT_SECRET_KEY=<32+ char secret>
-DATABASE_URL=postgresql://health_user:health_pass@localhost:5433/health_db
+DATABASE_URL=postgresql://healthadmin:healthpass123@localhost:5433/healthdb
 
 # LLM risk scoring (pick one provider)
 LLM_PROVIDER=anthropic          # "openai" | "anthropic" | "google"
