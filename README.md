@@ -154,6 +154,12 @@ App: http://localhost:3000 — browser calls go to `/v1/*`, which Next.js proxie
 
 More detail: [frontend/README.md](frontend/README.md), [backend/README.md](backend/README.md).
 
+## Guides
+
+1. [Working with OpenSpec](docs/guides/01-openspec-workflow.md): propose, implement and archive changes against `openspec/specs/`
+2. [Maintenance guideline](docs/guides/02-maintenance.md): releases, backups and restores, monitoring, dependency updates, incident playbook
+3. [Local deployment guideline](docs/guides/03-local-deployment.md): run the stack locally (dev stack, full stack, or hybrid), seed accounts, troubleshooting
+
 ---
 
 ## Input from stakeholders
